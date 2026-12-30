@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0F14">
+<title>DABOUR ELECTRONIC DATASHEET</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d13;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 15px;
+ background:linear-gradient(120deg,#111923,#05080c);
+ border-bottom:2px solid #f7931a;
+ text-align:center
+}
+.logo{font-size:30px;font-weight:900;color:#f7931a}
+.sub{font-size:13px;color:#aaa;margin-top:5px}
+.search{display:flex;margin:16px 12px;gap:7px}
+input{
+ flex:1;min-width:0;background:#151d27;
+ border:1px solid #f7931a;border-radius:12px;
+ padding:14px;color:white;font-size:15px
+}
+button{
+ background:#f7931a;color:#111;border:0;
+ border-radius:10px;padding:12px;font-weight:bold;
+ cursor:pointer
+}
+h3{color:#f7931a;margin:18px 14px 10px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;padding:10px
+}
+.tile{
+ background:linear-gradient(145deg,#202b38,#10151d);
+ border:1px solid #f7931a;border-radius:13px;
+ padding:18px 8px;text-align:center;
+ font-weight:bold;min-height:85px
+}
+.tile span{display:block;font-size:12px;color:#aaa;margin-top:7px}
+.board{
+ margin:12px;background:#101923;
+ border:1px solid #f7931a;border-radius:14px;
+ padding:12px;text-align:center
+}
+.board img{width:100%;border-radius:8px}
+.tabs{display:flex;gap:7px;margin:12px 0}
+.tabs button{flex:1}
+.info{
+ background:#18232e;border:1px solid #236b3a;
+ border-radius:12px;padding:14px;margin:12px
+}
+.info h3{margin:0 0 10px}
+footer{
+ position:sticky;bottom:0;background:#111923;
+ border-top:1px solid #f7931a;
+ display:flex;justify-content:space-around;
+ padding:13px 3px;font-size:12px
+}
+footer div{text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DABOUR</div>
+ <div style="font-size:19px;font-weight:bold">ELECTRONIC DATASHEET</div>
+ <div class="sub">REPAIR • REFERENCE • SOLUTIONS</div>
+</header>
+
+<div class="search">
+ <input id="search" placeholder="ابحث عن القطعة أو رقم الموديل...">
+ <button onclick="searchPart()">بحث</button>
+</div>
+
+<h3>المكتبة الإلكترونية</h3>
+<div class="grid">
+ <div class="tile" onclick="show('Diodes')">◈ الدايودات<span>Diodes</span></div>
+ <div class="tile" onclick="show('IC')">▣ الدوائر المتكاملة<span>Integrated Circuits</span></div>
+ <div class="tile" onclick="show('Transistors')">◉ الترانزستورات<span>Transistors</span></div>
+ <div class="tile" onclick="show('Regulators')">⚡ منظمات الجهد<span>Voltage Regulators</span></div>
+ <div class="tile" onclick="show('Crystal')">◇ الكريستالات<span>Crystal</span></div>
+ <div class="tile" onclick="show('Other Parts')">◫ مكونات أخرى<span>Other Parts</span></div>
+</div>
+
+<h3>بورد فيو الريسيفر</h3>
+<div class="board">
+ <div style="color:#f7931a;font-weight:bold">RECEIVER PCB VIEW</div>
+ <div class="tabs">
+  <button onclick="boardSide('Front')">الوجه الأمامي</button>
+  <button onclick="boardSide('Back')">الوجه الخلفي</button>
+ </div>
+ <div id="boardSide" style="color:#36d88b;padding:10px">
+  FRONT SIDE
+ </div>
+ <div style="padding:20px;background:#071b18;border:1px solid #236b3a;border-radius:10px">
+  <div style="font-size:45px">▦</div>
+  <div style="color:#39d98a;font-weight:bold">PCB VIEW</div>
+  <p style="font-size:12px;color:#aaa">سيتم إضافة صور البوردات الحقيقية ونقاط القطع هنا</p>
+ </div>
+ <button onclick="alert('سيتم تجهيز عارض البورد التفاعلي')">فتح البورد فيو</button>
+</div>
+
+<div class="info" id="result">
+ <h3>معلومات القطع</h3>
+ اختر قطعة أو ابحث عن رقمها لعرض التفاصيل.
+</div>
+
+<h3>أدوات الصيانة</h3>
+<div class="grid">
+ <div class="tile" onclick="show('Pinout')">ترتيب الأرجل<span>PINOUT</span></div>
+ <div class="tile" onclick="show('Testing')">طرق القياس<span>TESTING</span></div>
+ <div class="tile" onclick="show('Datasheet')">ملفات الداتا شيت<span>PDF</span></div>
+ <div class="tile" onclick="show('Online')">البحث الإلكتروني<span>ONLINE</span></div>
+</div>
+
+<footer>
+ <div>⌂<br>الرئيسية</div>
+ <div>▦<br>المكتبة</div>
+ <div>▣<br>بورد فيو</div>
+ <div>★<br>المفضلة</div>
+ <div>⚙<br>الإعدادات</div>
+</footer>
+
+<script>
+function show(name){
+ document.getElementById('result').innerHTML=
+ '<h3>'+name+'</h3>سيتم تجهيز قاعدة بيانات هذا القسم.';
+}
+function searchPart(){
+ let q=document.getElementById('search').value.trim();
+ if(!q)return;
+ document.getElementById('result').innerHTML=
+ '<h3>نتيجة البحث</h3>بحث عن: '+q+
+ '<p>سيتم ربط البحث بقاعدة بيانات القطع.</p>';
+}
+function boardSide(side){
+ document.getElementById('boardSide').innerText=
+ side==='Front'?'FRONT SIDE':'BACK SIDE';
+}
+</script>
+</body>
+</html>
