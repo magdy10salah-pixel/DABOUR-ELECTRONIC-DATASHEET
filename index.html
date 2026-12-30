@@ -4,145 +4,240 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B0F14">
+<meta name="theme-color" content="#0b0f14">
 <title>DABOUR ELECTRONIC DATASHEET</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080d13;color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 15px;
- background:linear-gradient(120deg,#111923,#05080c);
- border-bottom:2px solid #f7931a;
- text-align:center
-}
-.logo{font-size:30px;font-weight:900;color:#f7931a}
-.sub{font-size:13px;color:#aaa;margin-top:5px}
-.search{display:flex;margin:16px 12px;gap:7px}
-input{
- flex:1;min-width:0;background:#151d27;
- border:1px solid #f7931a;border-radius:12px;
- padding:14px;color:white;font-size:15px
-}
-button{
- background:#f7931a;color:#111;border:0;
- border-radius:10px;padding:12px;font-weight:bold;
- cursor:pointer
-}
-h3{color:#f7931a;margin:18px 14px 10px}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;padding:10px
-}
-.tile{
- background:linear-gradient(145deg,#202b38,#10151d);
- border:1px solid #f7931a;border-radius:13px;
- padding:18px 8px;text-align:center;
- font-weight:bold;min-height:85px
-}
-.tile span{display:block;font-size:12px;color:#aaa;margin-top:7px}
-.board{
- margin:12px;background:#101923;
- border:1px solid #f7931a;border-radius:14px;
- padding:12px;text-align:center
-}
-.board img{width:100%;border-radius:8px}
-.tabs{display:flex;gap:7px;margin:12px 0}
-.tabs button{flex:1}
-.info{
- background:#18232e;border:1px solid #236b3a;
- border-radius:12px;padding:14px;margin:12px
-}
-.info h3{margin:0 0 10px}
-footer{
- position:sticky;bottom:0;background:#111923;
- border-top:1px solid #f7931a;
- display:flex;justify-content:space-around;
- padding:13px 3px;font-size:12px
-}
-footer div{text-align:center}
+body{margin:0;background:#090e14;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+header{padding:22px 16px;background:linear-gradient(130deg,#1b2b3a,#080d13);border-bottom:2px solid #f7931a}
+.logo{font-size:30px;font-weight:900;color:#f7931a;letter-spacing:2px}
+.sub{font-size:12px;color:#aab6c3;margin-top:7px}
+.status{color:#54df99;font-size:11px;margin-top:12px}
+h3{font-size:15px;color:#f7931a;margin:18px 14px 10px}
+.search{display:flex;gap:8px;padding:14px}
+input,select,textarea{width:100%;background:#172330;color:white;border:1px solid #35495c;border-radius:9px;padding:13px;font-size:14px}
+button{border:0;border-radius:9px;background:#f7931a;color:#111;font-weight:bold;padding:12px;cursor:pointer}
+.search button{min-width:65px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:8px 12px}
+.tile{background:#172330;border:1px solid #34495b;border-radius:10px;padding:14px 4px;text-align:center;cursor:pointer}
+.tile b{display:block;color:#f7931a;font-size:14px}
+.tile small{display:block;color:#aab6c3;margin-top:6px;font-size:10px}
+.tile.active{border-color:#f7931a;background:#263443}
+.part{margin:9px 12px;background:#151f2b;border:1px solid #304253;border-radius:11px;padding:14px}
+.part strong{color:#f7931a;font-size:16px}
+.part small{display:block;color:#aab6c3;margin-top:6px}
+.tag{display:inline-block;background:#173c2b;color:#59df96;border-radius:5px;padding:5px 8px;font-size:10px;margin-top:8px}
+.part button{margin-top:10px;margin-left:5px;padding:8px 11px}
+.secondary{background:#293b4b;color:#fff}
+.panel{margin:12px;background:#121c27;border:1px solid #304253;border-radius:12px;padding:14px}
+.field{margin:12px 0}
+.field label{display:block;color:#aab6c3;font-size:12px;margin-bottom:6px}
+.board{background:#0b211a;border:1px solid #236b3a;border-radius:12px;padding:15px;text-align:center;margin-top:12px}
+.chip{display:inline-block;background:#183c2d;border:1px solid #45c985;border-radius:7px;padding:13px 8px;margin:5px;color:#75efae;font-size:11px}
+.modal{display:none;position:fixed;inset:0;background:#000e;z-index:10;overflow:auto;padding:15px}
+.modalbox{background:#121c27;border:1px solid #f7931a;border-radius:14px;padding:18px;margin:25px auto;max-width:500px}
+.detail{padding:10px 0;border-bottom:1px solid #304253;font-size:14px;line-height:1.7}
+.detail b{color:#f7931a}
+.actions{display:flex;gap:8px;margin-top:15px}
+.actions button{flex:1}
+.empty{text-align:center;color:#91a0ad;padding:22px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#111b26;border-top:1px solid #f7931a;display:flex;justify-content:space-around;padding:9px 2px;z-index:5}
+.bottom button{background:none;color:#c2ced8;font-size:11px;padding:5px}
+footer{text-align:center;color:#667582;padding:20px;font-size:11px}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">DABOUR</div>
- <div style="font-size:19px;font-weight:bold">ELECTRONIC DATASHEET</div>
- <div class="sub">REPAIR • REFERENCE • SOLUTIONS</div>
+ <div style="font-size:16px;font-weight:bold">ELECTRONIC DATASHEET</div>
+ <div class="sub">ELECTRONIC COMPONENTS DATABASE</div>
+ <div class="status">● SYSTEM READY</div>
 </header>
 
+<h3>البحث عن قطعة إلكترونية</h3>
 <div class="search">
- <input id="search" placeholder="ابحث عن القطعة أو رقم الموديل...">
- <button onclick="searchPart()">بحث</button>
+ <input id="search" placeholder="اكتب رقم القطعة أو اسمها...">
+ <button onclick="renderParts()">بحث</button>
 </div>
 
-<h3>المكتبة الإلكترونية</h3>
+<h3>التصنيفات</h3>
 <div class="grid">
- <div class="tile" onclick="show('Diodes')">◈ الدايودات<span>Diodes</span></div>
- <div class="tile" onclick="show('IC')">▣ الدوائر المتكاملة<span>Integrated Circuits</span></div>
- <div class="tile" onclick="show('Transistors')">◉ الترانزستورات<span>Transistors</span></div>
- <div class="tile" onclick="show('Regulators')">⚡ منظمات الجهد<span>Voltage Regulators</span></div>
- <div class="tile" onclick="show('Crystal')">◇ الكريستالات<span>Crystal</span></div>
- <div class="tile" onclick="show('Other Parts')">◫ مكونات أخرى<span>Other Parts</span></div>
+ <div class="tile active" onclick="filterCat('All',this)"><b>ALL</b><small>كل القطع</small></div>
+ <div class="tile" onclick="filterCat('IC',this)"><b>IC</b><small>دوائر متكاملة</small></div>
+ <div class="tile" onclick="filterCat('Regulator',this)"><b>POWER</b><small>منظمات الجهد</small></div>
+ <div class="tile" onclick="filterCat('Diode',this)"><b>DIODE</b><small>دايود</small></div>
+ <div class="tile" onclick="filterCat('Transistor',this)"><b>TRANSISTOR</b><small>ترانزستور</small></div>
+ <div class="tile" onclick="filterCat('Other',this)"><b>OTHER</b><small>أخرى</small></div>
 </div>
 
-<h3>بورد فيو الريسيفر</h3>
-<div class="board">
- <div style="color:#f7931a;font-weight:bold">RECEIVER PCB VIEW</div>
- <div class="tabs">
-  <button onclick="boardSide('Front')">الوجه الأمامي</button>
-  <button onclick="boardSide('Back')">الوجه الخلفي</button>
+<h3 id="listTitle">قاعدة بيانات القطع</h3>
+<div id="parts"></div>
+
+<div class="panel" id="pcb">
+ <h3 style="margin:0">PCB BOARD VIEW</h3>
+ <p style="font-size:12px;color:#aab6c3">نموذج توضيحي لترتيب المكونات، وليس مخطط بوردة حقيقية.</p>
+ <div class="board">
+  <div style="color:#5be5a1;font-weight:bold">RECEIVER MAIN BOARD</div>
+  <div class="chip">CPU</div>
+  <div class="chip">FLASH</div>
+  <div class="chip">POWER</div>
+  <div class="chip">TUNER</div>
+  <div class="chip">RAM</div>
+  <div class="chip">USB</div>
  </div>
- <div id="boardSide" style="color:#36d88b;padding:10px">
-  FRONT SIDE
+</div>
+
+<div class="panel" id="add">
+ <h3 style="margin:0">إضافة قطعة جديدة</h3>
+ <div class="field"><label>رقم القطعة</label><input id="newCode" placeholder="Part Number"></div>
+ <div class="field"><label>اسم القطعة</label><input id="newName" placeholder="اسم القطعة"></div>
+ <div class="field"><label>التصنيف</label>
+ <select id="newCat">
+  <option value="IC">IC</option>
+  <option value="Regulator">Regulator</option>
+  <option value="Diode">Diode</option>
+  <option value="Transistor">Transistor</option>
+  <option value="Other">Other</option>
+ </select></div>
+ <div class="field"><label>الوصف</label><textarea id="newDesc" rows="2" placeholder="وصف القطعة"></textarea></div>
+ <div class="field"><label>المواصفات</label><textarea id="newSpecs" rows="3" placeholder="اكتب المواصفات المتوفرة"></textarea></div>
+ <button style="width:100%" onclick="addPart()">حفظ القطعة</button>
+</div>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <strong id="detailTitle" style="color:#f7931a;font-size:20px"></strong>
+   <button class="secondary" onclick="closeDetails()">إغلاق ✕</button>
+  </div>
+  <div id="detailBody"></div>
+  <div class="actions">
+   <button id="favDetail">☆ المفضلة</button>
+   <button class="secondary" onclick="closeDetails()">رجوع</button>
+  </div>
  </div>
- <div style="padding:20px;background:#071b18;border:1px solid #236b3a;border-radius:10px">
-  <div style="font-size:45px">▦</div>
-  <div style="color:#39d98a;font-weight:bold">PCB VIEW</div>
-  <p style="font-size:12px;color:#aaa">سيتم إضافة صور البوردات الحقيقية ونقاط القطع هنا</p>
- </div>
- <button onclick="alert('سيتم تجهيز عارض البورد التفاعلي')">فتح البورد فيو</button>
 </div>
 
-<div class="info" id="result">
- <h3>معلومات القطع</h3>
- اختر قطعة أو ابحث عن رقمها لعرض التفاصيل.
+<div class="bottom">
+ <button onclick="home()">⌂ الرئيسية</button>
+ <button onclick="showFavorites()">★ المفضلة</button>
+ <button onclick="goAdd()">＋ إضافة قطعة</button>
+ <button onclick="goPCB()">▦ PCB</button>
 </div>
 
-<h3>أدوات الصيانة</h3>
-<div class="grid">
- <div class="tile" onclick="show('Pinout')">ترتيب الأرجل<span>PINOUT</span></div>
- <div class="tile" onclick="show('Testing')">طرق القياس<span>TESTING</span></div>
- <div class="tile" onclick="show('Datasheet')">ملفات الداتا شيت<span>PDF</span></div>
- <div class="tile" onclick="show('Online')">البحث الإلكتروني<span>ONLINE</span></div>
-</div>
-
-<footer>
- <div>⌂<br>الرئيسية</div>
- <div>▦<br>المكتبة</div>
- <div>▣<br>بورد فيو</div>
- <div>★<br>المفضلة</div>
- <div>⚙<br>الإعدادات</div>
-</footer>
+<footer>DABOUR ELECTRONIC DATASHEET<br>MAGDY SALAH © 2026</footer>
 
 <script>
-function show(name){
- document.getElementById('result').innerHTML=
- '<h3>'+name+'</h3>سيتم تجهيز قاعدة بيانات هذا القسم.';
+const starter = [
+ {code:"AMS1117-3.3",name:"منظم جهد",cat:"Regulator",desc:"منظم جهد خطي منخفض الهبوط.",specs:"خرج اسمي 3.3V في النسخة المحددة. راجع داتا شيت الشركة المصنعة للتوصيلات والتيار والتبريد."},
+ {code:"7805",name:"منظم جهد 5 فولت",cat:"Regulator",desc:"منظم جهد خطي موجب.",specs:"خرج اسمي 5V. تختلف حدود التيار والتبريد وترتيب الأرجل حسب الشركة والعبوة."},
+ {code:"1N5819",name:"Schottky Diode",cat:"Diode",desc:"دايود شوتكي يستخدم في دوائر التقويم والحماية.",specs:"راجع داتا شيت الشركة المصنعة للتحقق من الجهد والتيار والقطبية."},
+ {code:"GX6605S",name:"معالج ريسيفر",cat:"IC",desc:"معالج يستخدم في بعض أجهزة الاستقبال الرقمية.",specs:"المواصفات والأرجل تختلف حسب إصدار الشريحة واللوحة. راجع الداتا شيت الخاصة بالموديل."},
+ {code:"25Q32",name:"SPI Flash Memory",cat:"IC",desc:"ذاكرة فلاش من نوع SPI.",specs:"السعة الاسمية 32Mbit في هذا النوع. راجع رقم الشركة المصنعة والجهد وترتيب الأرجل."},
+ {code:"BC847",name:"NPN Transistor",cat:"Transistor",desc:"ترانزستور ثنائي القطبية من نوع NPN.",specs:"تحقق من نوع العبوة وترتيب الأرجل والحدود الكهربائية من داتا شيت الشركة المصنعة."}
+];
+
+function load(key, fallback){
+ try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+ catch(e){ return fallback; }
 }
-function searchPart(){
- let q=document.getElementById('search').value.trim();
- if(!q)return;
- document.getElementById('result').innerHTML=
- '<h3>نتيجة البحث</h3>بحث عن: '+q+
- '<p>سيتم ربط البحث بقاعدة بيانات القطع.</p>';
+let customParts = load("dabour_custom_parts",[]);
+let favorites = load("dabour_favorites",[]);
+let category = "All";
+let favoritesMode = false;
+let currentCode = "";
+
+function allParts(){return [...starter,...customParts];}
+function safe(s){
+ return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function boardSide(side){
- document.getElementById('boardSide').innerText=
- side==='Front'?'FRONT SIDE':'BACK SIDE';
+function renderParts(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ let list=allParts().filter(p=>{
+  const matchCat=category==="All"||p.cat===category;
+  const matchText=(p.code+" "+p.name+" "+p.desc).toLowerCase().includes(q);
+  const matchFav=!favoritesMode||favorites.includes(p.code);
+  return matchCat&&matchText&&matchFav;
+ });
+ document.getElementById("parts").innerHTML=list.length?list.map(p=>`
+  <div class="part">
+   <strong>${safe(p.code)}</strong>
+   <small>${safe(p.name)}</small>
+   <span class="tag">${safe(p.cat)}</span>
+   <div>
+    <button onclick="showPart('${safe(p.code)}')">التفاصيل</button>
+    <button class="secondary" onclick="toggleFav('${safe(p.code)}')">${favorites.includes(p.code)?"★":"☆"}</button>
+   </div>
+  </div>`).join(""):'<div class="empty">لا توجد قطع مطابقة للبحث</div>';
 }
+function filterCat(cat,el){
+ category=cat;
+ favoritesMode=false;
+ document.querySelectorAll(".tile").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ document.getElementById("listTitle").textContent="قاعدة بيانات القطع";
+ renderParts();
+}
+function showPart(code){
+ const p=allParts().find(x=>x.code===code);
+ if(!p)return;
+ currentCode=code;
+ document.getElementById("detailTitle").textContent=p.code;
+ document.getElementById("detailBody").innerHTML=`
+  <div class="detail"><b>الاسم:</b> ${safe(p.name)}</div>
+  <div class="detail"><b>التصنيف:</b> ${safe(p.cat)}</div>
+  <div class="detail"><b>الوصف:</b> ${safe(p.desc)}</div>
+  <div class="detail"><b>المواصفات:</b><br>${safe(p.specs).replace(/\n/g,"<br>")}</div>
+  <p style="font-size:11px;color:#aab6c3">تنبيه: لا تعتمد على هذه البيانات وحدها في التوصيل أو الإصلاح. راجع الداتا شيت الأصلية ورقم الشركة المصنعة.</p>`;
+ document.getElementById("favDetail").textContent=favorites.includes(code)?"★ إزالة من المفضلة":"☆ إضافة للمفضلة";
+ document.getElementById("favDetail").onclick=()=>{toggleFav(code);showPart(code);};
+ document.getElementById("modal").style.display="block";
+}
+function closeDetails(){document.getElementById("modal").style.display="none";}
+function toggleFav(code){
+ if(favorites.includes(code))favorites=favorites.filter(x=>x!==code);
+ else favorites.push(code);
+ localStorage.setItem("dabour_favorites",JSON.stringify(favorites));
+ renderParts();
+}
+function showFavorites(){
+ favoritesMode=true;
+ category="All";
+ document.querySelectorAll(".tile").forEach(x=>x.classList.remove("active"));
+ document.getElementById("listTitle").textContent="القطع المفضلة";
+ renderParts();
+}
+function addPart(){
+ const code=document.getElementById("newCode").value.trim();
+ const name=document.getElementById("newName").value.trim();
+ const cat=document.getElementById("newCat").value;
+ const desc=document.getElementById("newDesc").value.trim();
+ const specs=document.getElementById("newSpecs").value.trim();
+ if(!code||!name){alert("اكتب رقم القطعة واسمها أولاً");return;}
+ if(allParts().some(p=>p.code.toLowerCase()===code.toLowerCase())){
+  alert("رقم القطعة موجود بالفعل");return;
+ }
+ customParts.push({code,name,cat,desc:desc||"لا يوجد وصف",specs:specs||"راجع الداتا شيت الخاصة بالموديل"});
+ try{localStorage.setItem("dabour_custom_parts",JSON.stringify(customParts));}
+ catch(e){alert("تعذر الحفظ في مساحة التخزين");return;}
+ ["newCode","newName","newDesc","newSpecs"].forEach(id=>document.getElementById(id).value="");
+ alert("تم حفظ القطعة بنجاح");
+ favoritesMode=false;category="All";renderParts();
+}
+function home(){
+ favoritesMode=false;category="All";
+ document.getElementById("search").value="";
+ document.querySelectorAll(".tile").forEach(x=>x.classList.remove("active"));
+ document.querySelector(".tile").classList.add("active");
+ document.getElementById("listTitle").textContent="قاعدة بيانات القطع";
+ renderParts();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goAdd(){document.getElementById("add").scrollIntoView({behavior:"smooth"});}
+function goPCB(){document.getElementById("pcb").scrollIntoView({behavior:"smooth"});}
+document.getElementById("search").addEventListener("input",renderParts);
+renderParts();
 </script>
 </body>
 </html>
